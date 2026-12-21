@@ -19,9 +19,9 @@
     a{color:inherit;text-decoration:none}
     a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
     .shell{width:min(var(--max),calc(100% - 48px));margin:auto}
-    .stars{position:absolute;inset:0 0 auto;height:760px;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 72% 8%,#21445a77 0,transparent 40%),radial-gradient(ellipse at 18% 38%,#1b596055 0,transparent 36%),linear-gradient(180deg,#0b2030 0%,#071521 88%)}
+    .stars{position:absolute;z-index:0;inset:0 0 auto;height:760px;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 72% 8%,#21445a77 0,transparent 40%),radial-gradient(ellipse at 18% 38%,#1b596055 0,transparent 36%),linear-gradient(180deg,#0b2030 0%,#071521 88%)}
     .stars:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 23% 9%,#b9e4e2 99%,transparent),radial-gradient(2px 2px at 39% 28%,#fff 99%,transparent),radial-gradient(1px 1px at 62% 14%,#fff 99%,transparent),radial-gradient(1px 1px at 84% 31%,#d9e8ee 99%,transparent),radial-gradient(2px 2px at 92% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 51% 42%,#fff 99%,transparent);background-size:420px 300px;opacity:.58}
-    header{position:sticky;top:0;z-index:10;background:#071521d9;backdrop-filter:blur(16px);border-bottom:1px solid #294252}
+    main,footer{position:relative;z-index:1}\n    header{position:sticky;top:0;z-index:10;background:#071521d9;backdrop-filter:blur(16px);border-bottom:1px solid #294252}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;letter-spacing:.22em}
     .brand img{width:38px;height:38px}
