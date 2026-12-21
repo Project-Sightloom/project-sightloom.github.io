@@ -91,3 +91,21 @@
 - If the browser still shows the previous page after a successful deployment, hard-refresh and inspect Pages deployment source/cache before changing content again.
 - Review all app feature claims against the current production build before launch.
 - Cost: ₹0.
+
+
+## Broken image repair — 21 Dec 2026
+
+- [x] Investigated user screenshots: browser showed broken-image icons for the header brand mark and Navyrix Bot artwork.
+- [x] Confirmed image files existed in the Android repository but were being hotlinked from raw.githubusercontent.com; live browser rendering showed those remote images failing.
+- [x] Copied the verified brand emblem, compass rose and Navyrix Bot PNG assets into this website repository under `/assets/`.
+- [x] Changed homepage image URLs to same-origin `/assets/...` paths so rendering no longer depends on cross-repository raw-image hotlinks.
+- [x] Kept the SVG celestial hero self-contained.
+- [ ] Verify all three same-origin image URLs and rendered page after Pages deployment.
+- [ ] Verify on narrow mobile viewport.
+
+### Tool choices and verification
+- GitHub repository tree and file-content APIs used to verify source paths and transfer exact binary assets.
+- Binary source files: `res/drawable-nodpi/sightloom_emblem.png`, `res/drawable-nodpi/sightloom_compass_rose.png`, `res/drawable/navyrix_bot_01.png`.
+- Static source check: no remaining remote raw GitHub image URLs expected after homepage update.
+- Deployment and browser rendering: UNVERIFIED until Pages workflow completes.
+- Cost: ₹0.
