@@ -109,3 +109,25 @@
 - Static source check: no remaining remote raw GitHub image URLs expected after homepage update.
 - Deployment and browser rendering: UNVERIFIED until Pages workflow completes.
 - Cost: ₹0.
+
+
+## Homepage image URL and cache correction — 21 Dec 2026
+
+- [x] Confirmed with the user that the direct public URLs for the compass rose and Navyrix Bot PNGs load correctly.
+- [x] Changed homepage image references from root-absolute `/assets/...` paths to relative `assets/...` paths.
+- [x] Added a version query string to the three image URLs (header/footer emblem, compass rose, Navyrix Bot) to bypass stale browser/CDN image cache.
+- [x] Preserved image assets, page layout, privacy-policy link and root `app-ads.txt`.
+- [ ] Verify the newly deployed homepage visually on desktop and mobile in the user's browser.
+- [ ] Verify the three images render in-page after a hard refresh.
+
+### Tool choices and tests
+- GitHub connector: fetched the current `index.html` and `NOTES.md` before editing.
+- Direct asset availability: user confirmed the compass rose and Navyrix Bot direct URLs display correctly.
+- Homepage source check: all three local image references updated to relative paths with cache version `20261221-2`.
+- Website commit: 6c2184bba9243d0bcc72e6a819db60b743b507ac.
+- Browser visual rendering: UNVERIFIED; user confirmation still required after Pages deployment.
+- Android app: unchanged.
+- Cost: ₹0.
+
+### Remaining risk
+- If images still fail after deployment and hard refresh, inspect browser Network/Console for the actual request URL and status before making further changes.
