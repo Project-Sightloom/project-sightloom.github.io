@@ -51,3 +51,43 @@
 - Some app features may be under development or unavailable in every distributed build. Do not imply release availability without checking Play Console.
 - Verify public site deployment and mobile rendering. Preserve app-ads.txt at the domain root.
 - Cost: ₹0.
+
+## UI/UX Pro Max homepage redesign — 21 Dec 2026
+
+### Checklist
+- [x] Read the UI UX Pro Max design intelligence skill from its public GitHub repository.
+- [x] Apply its high-priority guidance: clear visual hierarchy, consistent design tokens, semantic HTML, keyboard focus, reduced-motion support, responsive mobile layout and no emoji icons.
+- [x] Replace the previous sparse hero presentation with a complete, sectioned product homepage.
+- [x] Preserve the existing privacy-policy destination and root-level `/app-ads.txt` link/file.
+- [x] Correct Navyrix Bot artwork path to the verified Android repository location `res/drawable/navyrix_bot_01.png`.
+- [ ] Verify the live page in desktop and mobile browsers after GitHub Pages deployment.
+
+### Design decisions
+- Visual direction: maritime observatory / editorial navigation journal; deep ocean navy, sea-glass teal, restrained brass and warm chart-paper sections.
+- Hero: custom inline SVG celestial globe and star field; no external image or JS dependency.
+- Content flow: toolkit overview, instrument/study section, Navyrix Bot, offline-first principles, safety note, privacy CTA and footer.
+- Responsive layout: two-column hero and editorial splits on wide screens; single-column cards and mobile navigation on narrow screens.
+- Accessibility: semantic landmarks, meaningful image alternatives, visible focus, reduced-motion preference, readable type sizes and native anchor navigation.
+- No external fonts, trackers, analytics, third-party JavaScript or paid assets added.
+- No Play Store download button added because a verified public listing URL was not supplied.
+
+### Changes
+- Replaced the complete homepage with the new design system and content hierarchy.
+- Added six illustrated toolkit modules, clearer navigation, product storytelling, responsive grids and stronger CTA hierarchy.
+- Fixed the Navyrix Bot image URL. The previous path under `drawable-nodpi` did not exist; the verified image is under `res/drawable`.
+- Preserved all existing app-ads.txt and privacy-policy destinations.
+
+### Tool choices and tests
+- GitHub connector: fetched current `index.html`, `NOTES.md`, repository tree and relevant Sightloom asset paths before editing.
+- UI/UX reference: read `nextlevelbuilder/ui-ux-pro-max-skill` design skill, style, typography and color data directly from GitHub; used the UX priorities as design constraints.
+- Sightloom asset tree check: emblem, world map and compass rose paths exist; Navyrix Bot path verified as `res/drawable/navyrix_bot_01.png`.
+- GitHub update: homepage commit `112ef1fa4a9b234b3163a1dd37512a9ba3987930`.
+- Static source review: responsive breakpoints, reduced-motion rule, focus-visible rule, nav anchors, six toolkit sections, privacy links and app-ads.txt link present.
+- HTML validator, screen-reader test, browser visual test and deployed image rendering: UNVERIFIED (no browser rendering session available).
+- GitHub Pages deployment for the new homepage commit: pending verification.
+
+### Risks / next steps
+- Wait for GitHub Pages deployment to complete, then inspect the live URL in a real desktop and mobile browser.
+- If the browser still shows the previous page after a successful deployment, hard-refresh and inspect Pages deployment source/cache before changing content again.
+- Review all app feature claims against the current production build before launch.
+- Cost: ₹0.
