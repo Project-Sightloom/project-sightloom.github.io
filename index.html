@@ -87,6 +87,10 @@ section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wr
 .sky-pause{position:absolute;top:12px;right:4%;color:var(--mist);font-size:14px;padding:10px 12px}
 @media(max-width:800px){.sky-pause{top:auto;bottom:340px;right:1%}}
 @media(prefers-reduced-motion:reduce){.sky-pause{display:none}}
+#demo{background:var(--sea);color:white;border:1px solid var(--line);border-radius:16px;width:min(92vw,380px,46vh);padding:12px}
+#demo::backdrop{background:#020b16dc}
+#demo iframe{width:100%;aspect-ratio:9/16;border:0;display:block}
+#demo button,#demo a,#watch{padding:12px 0;color:var(--cyan)}
 </style></head>
 <body id="top">
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a>
@@ -104,6 +108,10 @@ section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wr
 <section id="instruments"><div class="wrap split"><div>
 <small class="label">Inside Sightloom</small><h2>From a sight<br>to a position.</h2>
 <p>Follow a worked example across three instruments. Select a step to see how an observation becomes a line on the chart.</p><p><a style="color:var(--cyan);text-decoration:underline" href="sextant-sight-reduction.html">How to reduce a sextant sight, step by step</a></p>
+<button id="watch" aria-haspopup="dialog">▶ Watch Sightloom in action</button>
+<dialog id="demo" aria-label="Sightloom app video">
+<div class="between"><a href="https://youtube.com/shorts/rl68hxyGoo4?feature=share" target="_blank" rel="noopener">Open on YouTube ↗</a><button autofocus>Close</button></div>
+</dialog>
 <div class="tabs" aria-label="Example steps"><button aria-pressed="true">Plan</button><button aria-pressed="false">Reduce</button><button aria-pressed="false">Plot</button></div></div>
 <div class="instrument" aria-live="polite"></div></div></section>
 <section id="navyrix"><div class="wrap split">
@@ -139,6 +147,17 @@ section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wr
 <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a><a href="#top">Back to top ↑</a></div>
 <div class="wrap"><p>© 2026 Sightloom. For celestial navigation training. Use approved charts and instruments for navigation.</p></div></footer>
 <script>
+const demo=document.querySelector('#demo')
+document.querySelector('#watch').onclick=()=>{
+ const player=document.createElement('iframe')
+ player.title='Sightloom Instruments app walkthrough'
+ player.allow='autoplay; fullscreen; picture-in-picture'
+ player.src='https://www.youtube-nocookie.com/embed/rl68hxyGoo4?autoplay=1&playsinline=1'
+ demo.append(player)
+ demo.showModal()
+}
+demo.querySelector('button').onclick=()=>demo.close()
+demo.onclose=()=>demo.querySelector('iframe')?.remove()
 const idea=document.querySelector('#idea')
 idea.oninput=()=>{
  idea.setCustomValidity('')
