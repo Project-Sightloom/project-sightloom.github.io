@@ -157,3 +157,23 @@
 - Keep the verification file in the root permanently.
 - No website homepage, Android app code, app logic, data or assets changed for this task.
 - Cost: ₹0.
+
+
+## Sitemap update — 22 Dec 2026
+
+### Checklist
+- [x] Inspect existing root-level `sitemap.xml` before editing.
+- [x] Preserve the existing sextant sight-reduction page URL.
+- [x] Add `lastmod` date `2026-12-22` for the homepage.
+- [x] Keep the standard Sitemap Protocol namespace.
+- [x] Commit sitemap update to `main`.
+- [ ] Submit or resubmit the sitemap in Google Search Console and confirm Google's read status.
+
+### Changes and tests
+- Updated `sitemap.xml` at the repository root; it already existed, so no duplicate was created.
+- Retained both the homepage and `sextant-sight-reduction.html` URLs.
+- Used the standard namespace `http://www.sitemaps.org/schemas/sitemap/0.9`; the shorter namespace in the supplied example was not used because the standard protocol namespace is required.
+- GitHub commit: `61f0bef20ad295fa9712abf4a277d99b511d8df0`.
+- Re-fetched the committed sitemap to verify its contents.
+- Google Search Console sitemap submission/status: UNVERIFIED; this requires the user's Search Console session.
+- Cost: ₹0.
