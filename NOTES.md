@@ -177,3 +177,36 @@
 - Re-fetched the committed sitemap to verify its contents.
 - Google Search Console sitemap submission/status: UNVERIFIED; this requires the user's Search Console session.
 - Cost: ₹0.
+
+
+## Search visibility and internal linking — 22 Dec 2026
+
+### Checklist
+- [x] Inspect current homepage and sextant lesson metadata before editing.
+- [x] Improve homepage description to accurately cover celestial-navigation learning, almanac, star finder, twilight planning and the worked lesson.
+- [x] Add explicit index/follow directives, theme color, locale and social sharing title/description metadata.
+- [x] Add a crawlable homepage footer link to the sextant sight-reduction lesson.
+- [x] Improve the lesson description and social sharing metadata using the actual lesson content.
+- [x] Preserve canonical URLs, existing JSON-LD, visual design, privacy destination, app-ads.txt and Google verification file.
+- [ ] Verify the public URLs and rendered metadata after GitHub Pages deployment.
+- [ ] Submit sitemap in Google Search Console and confirm Google reports it as successfully read.
+- [ ] Add the website URL to the GitHub profile, repository About website field, YouTube demo description and the legacy NAVYRIX website when those account/repository edit surfaces are available.
+
+### Changes
+- Updated `index.html` search description, robots directive, theme color, locale and Twitter title/description. Added a direct internal link to `sextant-sight-reduction.html`.
+- Updated `sextant-sight-reduction.html` search description, robots directive, theme color, locale and Twitter title/description. Kept its canonical URL and article content.
+- Homepage commit: 487506723f1fb6d14d2f32bd3baf29a74f254a4a.
+- Sextant lesson commit: e4f5ca68b12d9234dba6edf50047bfff6a7813a8.
+- No Android app source, application logic, privacy policy, ad configuration or user data changed.
+
+### Tool choices and tests
+- GitHub connector: fetched both HTML files and their current blob SHAs before edits; re-fetched the lesson after the homepage commit because GitHub content updates require the current file SHA.
+- Static source review: metadata anchors and footer link verified in the fetched source before writes.
+- Public live URL response, browser rendering, HTML validation, Google Search Console verification and sitemap submission: UNVERIFIED.
+- GitHub profile, repository About, YouTube description and legacy website promotion: NOT CHANGED; these require account/repository edit permissions or the exact editable target and must not be claimed as published.
+- Cost: ₹0.
+
+### Risks / next steps
+- Search metadata helps crawlers understand pages but does not guarantee indexing, ranking or a specific timeline.
+- Complete the Google Search Console verification and sitemap submission in the signed-in Search Console account.
+- Check the Pages workflow and live URLs after the latest commit.
