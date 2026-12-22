@@ -67,11 +67,18 @@ h1{font-size:clamp(46px,11vw,72px)}.actions{gap:14px;font-size:14px}.cta{padding
 section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#suggestions{background:#092035}
+#suggestions form{min-width:0}
+#idea{display:block;width:100%;margin:8px 0 16px;padding:16px;background:var(--sea);border:1px solid #517388;border-radius:10px;color:inherit;font:inherit;resize:vertical}
+#idea::placeholder{color:var(--mist)}
+#suggestions a{color:var(--cyan);overflow-wrap:anywhere}
+#suggestions output{font-size:14px;color:var(--mist)}
+#suggestions .split{gap:32px}
 </style></head>
 <body id="top">
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a>
 <button class="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
-<div class="links" id="links"><a href="#instruments">Instruments</a><a href="#navyrix">Navyrix Bot</a><a href="#tools">All features</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a></div></nav></header>
+<div class="links" id="links"><a href="#instruments">Instruments</a><a href="#navyrix">Navyrix Bot</a><a href="#tools">All features</a><a href="#suggestions">Suggestions</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a></div></nav></header>
 <main>
 <section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap">
 <div class="intro"><small class="label">Celestial navigation for Android</small>
@@ -105,10 +112,36 @@ section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wr
 <details><summary>Learning and practice</summary><p>Follow the five-step sight workflow, read the guide and test your understanding with exercises and feedback.</p></details>
 <details><summary>Logbook and PDF export</summary><p>Review saved sights, compass observations, calculations and fixes. Export a PDF for your study notes.</p></details>
 <details><summary>Day, Night and Red watch</summary><p>Choose a bright daytime display, a dark instrument palette or red-tinted graphics for low-light study.</p></details>
-</div></div></section></main>
+</div></div></section>
+<section id="suggestions"><div class="wrap split">
+<div><small class="label">Suggestions</small>
+<h2>What would you<br><em>like to see?</em></h2>
+<p>Tell us what would make Sightloom more useful on board or in the classroom. Please leave out private voyage details and coordinates.</p>
+<p>Your email app will open a draft addressed to <a id="recipient" href="mailto:R.Navyrix@gmail.com">R.Navyrix@gmail.com</a>. Review it and tap Send there. If the draft doesn’t open, copy your suggestion and email us directly.</p></div>
+<form id="feedback"><label for="idea">Your suggestion</label>
+<textarea id="idea" rows="5" required maxlength="600" placeholder="I’d like Sightloom to…" aria-describedby="count"></textarea>
+<div class="between"><button class="cta" type="submit">Continue to email ↗</button><output id="count" for="idea">0 / 600</output></div>
+</form></div></section></main>
 <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a><a href="#top">Back to top ↑</a></div>
 <div class="wrap"><p>© 2026 Sightloom. For celestial navigation training. Use approved charts and instruments for navigation.</p></div></footer>
 <script>
+const idea=document.querySelector('#idea')
+idea.oninput=()=>{
+ idea.setCustomValidity('')
+ document.querySelector('#count').textContent=idea.value.length+' / 600'
+}
+document.querySelector('#feedback').onsubmit=event=>{
+ event.preventDefault()
+ const message=idea.value.trim()
+ if(!message){
+  idea.setCustomValidity('Enter a suggestion before continuing.')
+  idea.reportValidity()
+  return
+ }
+ const recipient=document.querySelector('#recipient').getAttribute('href')
+ location.href=recipient+'?subject=Sightloom%20suggestion&body='+encodeURIComponent(message.replace(/\n/g,'\r\n'))
+}
+
 const menu=document.querySelector('.menu'), links=document.querySelector('#links')
 function toggle(open){
  links.classList.toggle('open',open)
@@ -116,7 +149,7 @@ function toggle(open){
 }
 menu.onclick=()=>toggle(!links.classList.contains('open'))
 links.onclick=()=>toggle(false)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);menu.focus()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && links.classList.contains('open')){toggle(false);menu.focus()}})
 const lesson=[
  ['Twilight planner','Pick a target and note its predicted altitude and bearing.',['Body','Arcturus'],['Computed altitude','35° 12.0′'],['True bearing','094°']],
  ['Sight worksheet','Compare the corrected observation with the predicted altitude.',['Observed altitude','35° 16.0′'],['Computed altitude','35° 12.0′'],['Difference','+4.0′']],
