@@ -1,65 +1,183 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071923">
-<meta name="description" content="Sightloom is an offline-first Android companion for celestial navigation, maritime learning and practical nautical study. Beyond the horizon, guided by the stars.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SIGHTLOOM — Beyond the Horizon">
-<meta property="og:description" content="Celestial navigation, maritime learning and practical nautical tools for life beyond reliable connectivity.">
-<meta property="og:url" content="https://project-sightloom.github.io/">
-<meta property="og:image" content="/assets/sightloom-emblem.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>SIGHTLOOM — Beyond the Horizon, Guided by the Stars</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sightloom — Celestial navigation for Android</title>
+<meta name="description" content="Explore the night sky, practise a sextant sight and learn maritime navigation with Sightloom and Navyrix Bot.">
+<link rel="icon" href="assets/sightloom.svg">
 <style>
-:root{color-scheme:dark;--ink:#eaf2ee;--muted:#a9bdba;--dim:#78918f;--night:#071923;--night2:#0b2430;--night3:#103340;--sea:#79d2c4;--sea2:#b0e8db;--brass:#d3b77c;--paper:#f1f0e8;--paper2:#e6e8df;--darkink:#102c36;--darkmuted:#52696b;--line:rgba(190,222,215,.16);--max:1220px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--darkink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--sea);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--sea)}.eyebrow:before{content:"";width:30px;height:1px;background:var(--brass)}.eyebrow.dark{color:#347f78}.eyebrow.center{justify-content:center}.eyebrow.center:after{content:"";width:30px;height:1px;background:var(--brass)}
-header{position:sticky;top:0;z-index:20;background:rgba(7,25,35,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;color:#f4f5ed;font-size:13px;font-weight:850;letter-spacing:.23em}.brand img{width:42px;height:42px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:30px;color:#c1d0cb;font-size:12px}.navlinks a:hover{color:var(--sea)}.navlinks .nav-cta{padding:10px 16px;border:1px solid #6fa89e;color:#eaf5ef;border-radius:999px}
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 44%,#123d48 0%,#0b2633 34%,#071923 72%);color:var(--ink);min-height:720px}.stars{position:absolute;inset:0;opacity:.55;pointer-events:none;background-image:radial-gradient(1px 1px at 8% 20%,#d9eee5 98%,transparent),radial-gradient(1px 1px at 18% 72%,#d9eee5 98%,transparent),radial-gradient(2px 2px at 32% 14%,#d9eee5 98%,transparent),radial-gradient(1px 1px at 47% 56%,#d9eee5 98%,transparent),radial-gradient(1px 1px at 68% 22%,#d9eee5 98%,transparent),radial-gradient(2px 2px at 88% 68%,#d9eee5 98%,transparent),radial-gradient(1px 1px at 94% 18%,#d9eee5 98%,transparent);background-size:360px 280px}.hero-grid{position:relative;z-index:1;min-height:720px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:42px;padding:72px 0 82px}.hero-copy{max-width:610px}.hero h1{font:clamp(58px,7.1vw,96px)/.96 Georgia,"Times New Roman",serif;letter-spacing:-.065em;font-weight:400;margin:27px 0 26px}.hero h1 span{display:block;color:var(--sea);font-style:italic}.hero-lead{max-width:560px;color:#bfd0ca;font-size:17px;line-height:1.85}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 22px;border:1px solid var(--sea);border-radius:999px;background:var(--sea);color:#09232d;font-size:12px;font-weight:850;letter-spacing:.02em;transition:transform .2s ease,background .2s ease}.button:hover{background:var(--sea2);transform:translateY(-2px)}.button.ghost{background:transparent;color:#edf4ef;border-color:#6c8989}.button.ghost:hover{background:#ffffff10}.hero-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:25px;color:#8ea6a2;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.hero-meta span+span:before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--brass);margin:0 18px 2px 0}
-.sky-visual{min-height:500px;position:relative;display:grid;place-items:center}.sky-visual:before{content:"";position:absolute;width:min(94%,520px);aspect-ratio:1;border:1px solid #a4d8ce24;border-radius:50%;box-shadow:0 0 0 42px #a4d8ce08,0 0 0 88px #a4d8ce06}.sky-visual svg{position:relative;width:min(100%,570px);height:auto;overflow:visible;filter:drop-shadow(0 25px 50px #0007)}.sky-label{position:absolute;font:10px ui-monospace,monospace;letter-spacing:.16em;color:#a8c6c0;text-transform:uppercase}.sky-label.top{top:7%;right:2%}.sky-label.bottom{bottom:8%;left:1%}.sky-caption{position:absolute;right:1%;bottom:0;color:#a9c5bd;font:italic 14px Georgia,serif}
-.proof{background:#0b202b;color:var(--ink);border-top:1px solid #8bc9bd26;border-bottom:1px solid #8bc9bd26}.proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}.proof-item{padding:27px 24px;border-right:1px solid var(--line)}.proof-item:first-child{padding-left:0}.proof-item:last-child{border:0}.proof-item strong{display:block;color:var(--sea);font:25px/1.2 Georgia,serif;font-weight:400}.proof-item span{display:block;color:#a7bbb6;font-size:11px;margin-top:7px}
-section{padding:108px 0}.section-head{max-width:720px;margin-bottom:48px}.section-head h2{font:clamp(40px,5.3vw,66px)/1.04 Georgia,serif;letter-spacing:-.05em;font-weight:400;margin:19px 0 18px}.section-head p{color:var(--darkmuted);font-size:16px;max-width:640px}.toolkit{background:var(--paper)}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #cbd3c9;border-left:1px solid #cbd3c9}.tool{position:relative;min-height:245px;padding:29px 30px 32px;border-right:1px solid #cbd3c9;border-bottom:1px solid #cbd3c9;background:#f7f6f0;transition:background .2s ease}.tool:hover{background:#fff}.tool .num{font:11px ui-monospace,monospace;color:#8b7957;letter-spacing:.12em}.tool .glyph{width:42px;height:42px;margin:21px 0 14px;color:#367e77}.tool h3{font:25px/1.2 Georgia,serif;font-weight:400;margin:0 0 10px;color:#163742}.tool p{font-size:13px;line-height:1.8;color:#607174;margin:0}.tool .line{position:absolute;left:30px;bottom:0;width:0;height:3px;background:#68b9aa;transition:width .25s ease}.tool:hover .line{width:calc(100% - 60px)}
-.study{background:var(--night);color:var(--ink)}.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center}.instrument{min-height:440px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#123541,#091e29);border:1px solid #4b737366;overflow:hidden}.instrument:before{content:"";position:absolute;inset:22px;border:1px solid #a4d9cc33}.instrument img{width:min(80%,390px);max-height:380px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 15px 30px #0007)}.instrument-tag{position:absolute;left:36px;top:35px;color:#a4c5bd;font:10px ui-monospace,monospace;letter-spacing:.16em}.study .section-head{margin:0}.study .section-head h2{color:#f1f4ec}.study .section-head p{color:#afc1bc}.study-points{display:grid;gap:21px;margin-top:31px}.study-point{display:grid;grid-template-columns:34px 1fr;gap:14px}.study-point .index{color:var(--brass);font:15px Georgia,serif}.study-point strong{display:block;font-size:13px;color:#eff4ed;margin-bottom:4px}.study-point p{margin:0;color:#a7bdb7;font-size:12px;line-height:1.75}
-.intelligence{background:#e3e7de}.bot-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:66px;align-items:center}.bot-art{position:relative;min-height:360px;display:grid;place-items:center;background:#0b2733;border:1px solid #31525a;overflow:hidden}.bot-art:before{content:"";position:absolute;width:270px;height:270px;border:1px solid #86cfc133;border-radius:50%;box-shadow:0 0 0 30px #86cfc10c,0 0 0 60px #86cfc108}.bot-art img{position:relative;z-index:1;width:84%;max-height:320px;object-fit:contain}.bot-copy h2{font:clamp(42px,5vw,62px)/1.04 Georgia,serif;letter-spacing:-.05em;font-weight:400;margin:18px 0}.bot-copy>p{color:#53696b;font-size:15px;line-height:1.85}.bot-metrics{display:flex;gap:32px;flex-wrap:wrap;margin-top:28px;padding-top:23px;border-top:1px solid #c3cec4}.metric strong{display:block;color:#317c73;font:29px Georgia,serif;font-weight:400}.metric span{font-size:10px;color:#657a78;letter-spacing:.1em;text-transform:uppercase}
-.offline{background:#f7f6ef}.offline-layout{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:start}.offline .section-head{margin:0}.principles{display:grid;gap:0;border-top:1px solid #cbd3c9}.principle{padding:22px 0;border-bottom:1px solid #cbd3c9}.principle h3{font:22px Georgia,serif;font-weight:400;margin:0 0 7px;color:#163742}.principle p{font-size:13px;color:#5f7373;margin:0}.safety{margin-top:36px;padding:19px 22px;border-left:3px solid var(--brass);background:#eeece2;color:#596d6d;font-size:12px}.safety strong{color:#203e47}
-.closing{background:radial-gradient(ellipse at 50% 0%,#174452,#0a2430 60%,#071923);color:var(--ink);text-align:center;padding:100px 0}.closing h2{font:clamp(42px,6vw,72px)/1.03 Georgia,serif;letter-spacing:-.05em;font-weight:400;max-width:800px;margin:20px auto}.closing p{color:#b4c7c0;max-width:580px;margin:0 auto 30px;font-size:14px}
-footer{background:#06141d;color:#8fa6a2;border-top:1px solid #ffffff16;padding:28px 0 34px}.foot{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}.foot-brand{display:flex;align-items:center;gap:10px;color:#e5eee8;font-size:11px;font-weight:850;letter-spacing:.18em}.foot-brand img{width:31px;height:31px}.footlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:11px}.footlinks a:hover{color:var(--sea)}.copyright{font-size:10px;color:#6f8585}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:10px;padding:75px 0 65px}.hero{min-height:0}.hero-copy{max-width:760px}.sky-visual{min-height:430px}.study-grid{gap:38px}.bot-layout{gap:38px}.offline-layout{gap:38px}}
-@media(max-width:650px){.wrap{width:calc(100% - 38px)}.nav{height:66px}.brand{font-size:11px}.brand img{width:36px;height:36px}.navlinks{gap:12px}.navlinks a:not(.nav-cta){display:none}.navlinks .nav-cta{font-size:10px;padding:8px 12px}.hero-grid{padding:58px 0 45px}.hero h1{font-size:clamp(53px,14vw,72px)}.hero-lead{font-size:15px}.sky-visual{min-height:310px}.sky-label.top{top:2%}.sky-label.bottom{bottom:3%}.sky-caption{font-size:11px}.proof-grid{grid-template-columns:repeat(2,1fr)}.proof-item{padding:18px 12px;border-bottom:1px solid var(--line)}.proof-item:first-child{padding-left:0}.proof-item:nth-child(2){border-right:0}.proof-item:nth-child(3){padding-left:0;border-bottom:0}.proof-item:nth-child(4){border-bottom:0}section{padding:74px 0}.section-head{margin-bottom:34px}.tool-grid{grid-template-columns:1fr}.tool{min-height:0;padding:24px}.tool .glyph{margin:14px 0 10px}.study-grid,.bot-layout,.offline-layout{grid-template-columns:1fr;gap:34px}.instrument{min-height:300px;order:2}.instrument img{max-height:270px}.bot-art{min-height:270px}.bot-art img{max-height:240px}.bot-metrics{gap:22px}.closing{padding:76px 0}.foot{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="/" aria-label="Sightloom home"><img src="assets/sightloom-emblem.png?v=20261221-2" alt=""><span>SIGHTLOOM</span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="#toolkit">The toolkit</a><a href="#intelligence">Navyrix Bot</a><a href="#offline">Offline first</a><a class="nav-cta" href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗</a></nav>
-</div></header>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sea:#041322;--line:#264052;--gold:#ffd17a;--cyan:#83e6ef;--mist:#b5cbd8}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--sea);color:#f4f8fa;font:16px/1.6 system-ui,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{background:none;border:0;text-align:left;padding:0}
+a:hover,button:hover{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.wrap{width:min(1160px,89%);margin:auto}
+header,footer{border-bottom:1px solid var(--line);background:#051422}
+nav,footer .wrap,.brand,.links,.actions,.between{display:flex;align-items:center;justify-content:space-between;gap:24px}
+nav{height:84px;font-size:14px}
+.brand{font:600 22px Georgia;letter-spacing:.09em;gap:12px}
+.brand img{width:46px;border-radius:26%}
+.links{gap:34px;color:#d4e2ec}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#04101f 4%,#092641 62%,#165675 84%,#091f31 85%);border-bottom:1px solid #25455f}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03101ffe,#03101fd9 27%,transparent 69%);z-index:-1}
+.intro{padding:110px 0 142px;width:49%}
+small,.label,.readout{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}
+.label:before{content:"";display:inline-block;width:30px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+h1,h2,h3{font:normal clamp(44px,5vw,72px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:20px 0}
+h1{font-size:clamp(58px,6.5vw,100px)}
+em{color:var(--gold)}
+p{max-width:54ch;color:var(--mist);margin:16px 0 28px}
+.intro p{font-size:18px;max-width:42ch}
+.actions{justify-content:flex-start;gap:20px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:22px;background:var(--gold);color:#102033;font-weight:650;padding:14px 22px;border-radius:8px}
+.cta:hover{color:#071a28;background:#ffe3ad}
+.readout{position:absolute;bottom:24px;right:5%;letter-spacing:.08em;display:flex;gap:8px;align-items:center}
+.readout button,.tabs button{padding:10px 14px;border:1px solid #426177;border-radius:30px;background:#061b2dec;color:white}
+button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#103444}
+section:not(.hero){padding:86px 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1.12fr;gap:7%;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.instrument{background:#0b2032;border:1px solid #355065;border-radius:20px;padding:clamp(18px,3vw,38px)}
+h3{font-size:34px;letter-spacing:-.025em}
+.row,summary{padding:15px 0;border-top:1px solid #30495b;display:flex;justify-content:space-between;gap:10px}
+.row strong{color:var(--gold);text-align:right;font:500 16px/1.5 monospace}
+#navyrix{background:#092035}
+.bot{width:85%;justify-self:center;filter:drop-shadow(0 28px 22px #0005)}
+summary{cursor:pointer;color:#e4f0f7;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold)}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;align-items:start;margin-top:36px}
+footer{padding:42px 0;font-size:14px;color:#c0d1de}
+footer p{font-size:13px;max-width:80ch;margin-bottom:0}
+@media(max-width:800px){
+nav{height:70px;position:relative;z-index:3}.brand{font-size:18px}.brand img{width:40px}
+.menu{display:block;min-height:44px}.links{display:none;position:absolute;top:100%;background:#081d31;width:100%;padding:20px;box-shadow:0 18px 30px #0006}
+.links.open{display:grid;gap:18px}
+.intro{width:100%;padding:48px 0 395px}.intro p{font-size:16px}
+.hero:before{background:linear-gradient(#041222 8%,#041222e6 35%,transparent 59%)}
+h1{font-size:clamp(46px,11vw,72px)}.actions{gap:14px;font-size:14px}.cta{padding:12px 15px;gap:10px}
+.readout{bottom:12px;right:0;width:100%;justify-content:center}
+.split,.grid{grid-template-columns:1fr;gap:24px}.grid{gap:0}
+section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top">
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a>
+<button class="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
+<div class="links" id="links"><a href="#instruments">Instruments</a><a href="#navyrix">Navyrix Bot</a><a href="#tools">All features</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a></div></nav></header>
 <main>
-<section class="hero"><div class="stars"></div><div class="wrap hero-grid">
-<div class="hero-copy"><div class="eyebrow">Celestial navigation · Maritime learning</div><h1>Beyond the<br>horizon,<span>guided by stars.</span></h1><p class="hero-lead">A maritime companion for exploring the sky, learning celestial navigation and working through practical nautical calculations — designed to keep essential learning tools close, even when the internet is far away.</p>
-<div class="actions"><a class="button" href="#toolkit">Explore Sightloom <span aria-hidden="true">↓</span></a><a class="button ghost" href="https://project-sightloom.github.io/Sightloom-privacy/">Read privacy policy ↗</a></div>
-<div class="hero-meta"><span>Native Android</span><span>Offline-first core</span><span>Free to use · optional ads online</span></div></div>
-<div class="sky-visual"><span class="sky-label top">Celestial reference / 01</span>
-<svg viewBox="0 0 560 500" role="img" aria-label="Abstract celestial globe with orbital paths and navigation stars">
-<defs><radialGradient id="planet" cx="36%" cy="30%" r="70%"><stop offset="0" stop-color="#a6e7d7"/><stop offset=".28" stop-color="#4a9d9a"/><stop offset=".72" stop-color="#14566a"/><stop offset="1" stop-color="#071b29"/></radialGradient><linearGradient id="orbit" x1="0" x2="1"><stop stop-color="#c6ad78" stop-opacity=".15"/><stop offset=".5" stop-color="#d8c38e"/><stop offset="1" stop-color="#c6ad78" stop-opacity=".15"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>
-<circle cx="278" cy="248" r="164" fill="none" stroke="#a4d9ce" stroke-opacity=".18"/><circle cx="278" cy="248" r="205" fill="none" stroke="#a4d9ce" stroke-opacity=".12"/><circle cx="278" cy="248" r="125" fill="url(#planet)"/><circle cx="238" cy="207" r="42" fill="#b2eee0" opacity=".22" filter="url(#glow)"/><ellipse cx="278" cy="248" rx="193" ry="47" transform="rotate(-19 278 248)" fill="none" stroke="url(#orbit)" stroke-width="1.4"/><ellipse cx="278" cy="248" rx="164" ry="164" fill="none" stroke="#9dd9cf" stroke-opacity=".12"/><path d="M90 247H466M278 48V450" stroke="#a8d4ca" stroke-opacity=".13" stroke-dasharray="3 9"/><circle cx="111" cy="153" r="5" fill="#e2c78a"/><circle cx="435" cy="188" r="4" fill="#e2c78a"/><circle cx="374" cy="405" r="3" fill="#8bd5c7"/><circle cx="160" cy="350" r="2.5" fill="#8bd5c7"/><path d="M278 68l5 14-5-4-5 4zM278 428l5-14-5 4-5-4zM98 248l14-5-4 5 4 5zM458 248l-14-5 4 5-4 5z" fill="#b9d9ce" opacity=".65"/>
-</svg><span class="sky-label bottom">At sea · Under the stars</span><span class="sky-caption">A learning companion for the open sea.</span></div>
-</div></section>
-<div class="proof"><div class="wrap proof-grid"><div class="proof-item"><strong>Offline-first</strong><span>Core tools and bundled resources</span></div><div class="proof-item"><strong>123</strong><span>Bundled maritime knowledge topic packs</span></div><div class="proof-item"><strong>Android</strong><span>Native mobile experience</span></div><div class="proof-item"><strong>On-device</strong><span>Local journal and preferences</span></div></div></div>
-<section class="toolkit" id="toolkit"><div class="wrap"><div class="section-head"><div class="eyebrow dark">The Sightloom toolkit</div><h2>Learn the sky.<br>Understand the sea.</h2><p>Bring the references, exercises and practical calculations of maritime study into one focused Android companion. Explore each area at your own pace.</p></div>
-<div class="tool-grid">
-<article class="tool"><div class="num">01 / ALMANAC</div><svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 4v8m0 24v8M4 24h8m24 0h8M24 14l3 10-3 10-3-10z"/></svg><h3>Celestial Almanac</h3><p>Explore celestial references for the Sun, Moon, planets and navigation stars as part of your study of the sky.</p><span class="line"></span></article>
-<article class="tool"><div class="num">02 / NAVIGATION</div><svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 37L40 9 30 40 24 26z"/><path d="M24 26L40 9M7 37l17-11"/></svg><h3>Passage &amp; calculations</h3><p>Work through course, distance, speed, ETA, compass and other practical nautical calculation topics.</p><span class="line"></span></article>
-<article class="tool"><div class="num">03 / PRACTICE</div><svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 8h30v32H9zM16 17h16M16 24h16M16 31h10"/><path d="M13 4v8m22-8v8"/></svg><h3>Sight practice</h3><p>Build familiarity with celestial observations, sight-reduction concepts, worksheets and position exercises.</p><span class="line"></span></article>
-<article class="tool"><div class="num">04 / LOGBOOK</div><svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 7h23l6 6v28H10z"/><path d="M33 7v8h6M17 22h15M17 29h15M17 36h9"/></svg><h3>Personal logbook</h3><p>Keep a local record of learning and calculations on your device, with no cloud journal required for the core experience.</p><span class="line"></span></article>
-<article class="tool"><div class="num">05 / STAR FINDER</div><svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/><path d="M24 2v8m0 28v8M2 24h8m28 0h8M12 12l5 5m14 14 5 5"/></svg><h3>Explore the night sky</h3><p>Use the Star Finder Camera experience and constellation references to connect the sky above with what you are learning.</p><span class="line"></span></article>
-<article class="tool"><div class="num">06 / WATCH</div><svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 8v16l11 7M24 2v4M24 42v4"/></svg><h3>Day, night &amp; red watch</h3><p>Choose a viewing appearance suited to daylight study, low-light environments and night-watch use.</p><span class="line"></span></article>
+<section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap">
+<div class="intro"><small class="label">Celestial navigation for Android</small>
+<h1>Find your way<br><em>by the stars.</em></h1>
+<p>Identify a star through your camera, plan a twilight sight and work out a position fix. Learn each step with Sightloom.</p>
+<div class="actions"><a class="cta" href="#instruments">Explore the app <span>↓</span></a><a href="#navyrix">Meet Navyrix ↗︎</a></div></div></div>
+<div class="readout" aria-label="Illustrated constellation"><button aria-pressed="true">Orion</button><button aria-pressed="false">Ursa Major</button><button aria-pressed="false">Cassiopeia</button></div>
+</section>
+<section id="instruments"><div class="wrap split"><div>
+<small class="label">Inside Sightloom</small><h2>From a sight<br>to a position.</h2>
+<p>Follow a worked example across three instruments. Select a step to see how an observation becomes a line on the chart.</p>
+<div class="tabs" aria-label="Example steps"><button aria-pressed="true">Plan</button><button aria-pressed="false">Reduce</button><button aria-pressed="false">Plot</button></div></div>
+<div class="instrument" aria-live="polite"></div></div></section>
+<section id="navyrix"><div class="wrap split">
+<img class="bot" src="assets/navyrix-bot.png" width="1254" height="1254" style="height:auto" alt="Navyrix Bot in a captain’s cap beside a model sailing ship">
+<div><small class="label">Your first maritime bot</small><h2>Meet <em>Navyrix Bot.</em></h2>
+<p>Ask about seamanship, navigation or a term you heard on the bridge. Navyrix draws on maritime references to help you connect the ideas. Try a study question below.</p>
+<details><summary>What is a line of position?</summary><p>A line of position shows possible locations that agree with one observation. Crossing it with a second independent line helps narrow down a fix.</p></details>
+<details><summary>How do course and heading differ?</summary><p>Heading is the direction the bow points. Course over ground is the direction the vessel travels across Earth’s surface. Wind and current can separate the two.</p></details>
+<details><summary>Why plan star sights at twilight?</summary><p>Twilight gives you a short window when bright stars and the sea horizon may both be visible. You need both for a traditional marine sextant sight.</p></details>
 </div></div></section>
-<section class="study"><div class="wrap study-grid"><div class="instrument"><span class="instrument-tag">INSTRUMENT STUDY / 02</span><img src="assets/sightloom-compass-rose.png?v=20261221-2" alt="Sightloom compass rose illustration"></div><div><div class="section-head"><div class="eyebrow">A study companion, not a black box</div><h2>Understand the method behind the numbers.</h2><p>Sightloom is designed to make maritime and celestial-navigation learning more approachable. The aim is not only to show a result, but to help learners become familiar with the references, inputs and ideas behind it.</p></div><div class="study-points"><div class="study-point"><div class="index">01</div><div><strong>Explore the concepts</strong><p>Use focused tools and learning references to revisit the principles behind common nautical calculations.</p></div></div><div class="study-point"><div class="index">02</div><div><strong>Practise and review</strong><p>Work through exercises and keep a personal record of your study on the device.</p></div></div><div class="study-point"><div class="index">03</div><div><strong>Keep references nearby</strong><p>Bundled resources support the core learning experience when a reliable connection is not available.</p></div></div></div></div></div></section>
-<section class="intelligence" id="intelligence"><div class="wrap bot-layout"><div class="bot-art"><img src="assets/navyrix-bot.png?v=20261221-2" alt="Navyrix Bot character artwork"></div><div class="bot-copy"><div class="eyebrow dark">Maritime intelligence inside Sightloom</div><h2>Meet Navyrix Bot.</h2><p>A maritime knowledge companion built around a bundled library of topic packs. Navyrix Bot retrieves relevant material and combines related explanations to help learners explore maritime terminology, seamanship and navigation subjects — including when offline.</p><p>Its offline knowledge experience is based on curated reference content and deterministic retrieval, rather than a cloud-dependent generative AI service.</p><div class="bot-metrics"><div class="metric"><strong>123</strong><span>Maritime topic packs</span></div><div class="metric"><strong>Offline</strong><span>Knowledge access</span></div><div class="metric"><strong>On-device</strong><span>Retrieval approach</span></div></div></div></div></section>
-<section class="offline" id="offline"><div class="wrap"><div class="offline-layout"><div class="section-head"><div class="eyebrow dark">Designed around real connectivity</div><h2>Useful when the signal is not.</h2><p>Connectivity at sea can be limited, expensive or unavailable. Sightloom puts local resources and on-device experiences at the centre of its design, while keeping optional online services clearly separate.</p></div><div class="principles"><article class="principle"><h3>Local by design</h3><p>Core learning resources, personal logbook entries and preferences are designed to remain available on the device.</p></article><article class="principle"><h3>Optional online services</h3><p>Some optional updates, consent tools, online information and advertising features require an internet connection.</p></article><article class="principle"><h3>Privacy information</h3><p>Our privacy policy explains information handling, third-party services and the choices available to app users.</p></article></div></div><div class="safety"><strong>A note on safe navigation.</strong> Sightloom is an educational and reference companion. It is not a replacement for approved nautical charts, official nautical publications, certified equipment, passage planning or professional navigational procedures. Never rely on this app as the sole source for real-world vessel navigation.</div></div></section>
-<section class="closing"><div class="wrap"><div class="eyebrow center">SIGHTLOOM · BEYOND THE HORIZON</div><h2>Look up. Learn the sky.<br>Know the sea.</h2><p>Explore celestial navigation and maritime knowledge with an Android companion designed for curious minds and life at sea.</p><a class="button" href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy policy &amp; app information ↗</a></div></section>
-</main>
-<footer><div class="wrap foot"><a class="foot-brand" href="/"><img src="assets/sightloom-emblem.png?v=20261221-2" alt="">SIGHTLOOM</a><div class="footlinks"><a href="#toolkit">Toolkit</a><a href="#intelligence">Navyrix Bot</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy policy</a><a href="/app-ads.txt">app-ads.txt</a></div><div class="copyright">© 2026 Sightloom. All rights reserved.</div></div></footer>
-</body></html>
+<section id="tools"><div class="wrap"><small class="label">Explore the toolkit</small><h2>What’s in Sightloom?</h2>
+<div class="grid">
+<details><summary>Sky view and AR camera</summary><p>Browse the dome, horizon or body list. Point the camera at the sky to explore stars and constellations. Camera access starts when you choose it.</p></details>
+<details><summary>Almanac and daily tables</summary><p>Look up the Sun, Moon, navigation planets and stars. Compare hourly positions, declination and hour angles across 64 celestial bodies.</p></details>
+<details><summary>Twilight planner</summary><p>Compare dawn and dusk, check Moon illumination and preview the spread of three to five targets before opening a worksheet.</p></details>
+<details><summary>Position, time and world map</summary><p>Set coordinates manually, pick a point on the world map, take a GPS fix or use a vessel feed. Explore UTC, twilight and local event times.</p></details>
+<details><summary>Sight worksheet and running fixes</summary><p>Review index correction, dip and altitude. Combine lines of position, advance earlier observations and examine the residuals of a fix.</p></details>
+<details><summary>Compass and magnetic variation</summary><p>Compare gyro, magnetic and true bearings. Explore the field atlas and the WMM2025 and WMMHR2025 models.</p></details>
+<details><summary>Passage and pilotage</summary><p>Compare routes, estimate arrival time, work through current and wind triangles, and practise distance and bearing calculations.</p></details>
+<details><summary>Learning and practice</summary><p>Follow the five-step sight workflow, read the guide and test your understanding with exercises and feedback.</p></details>
+<details><summary>Logbook and PDF export</summary><p>Review saved sights, compass observations, calculations and fixes. Export a PDF for your study notes.</p></details>
+<details><summary>Day, Night and Red watch</summary><p>Choose a bright daytime display, a dark instrument palette or red-tinted graphics for low-light study.</p></details>
+</div></div></section></main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a><a href="#top">Back to top ↑</a></div>
+<div class="wrap"><p>© 2026 Sightloom. For celestial navigation training. Use approved charts and instruments for navigation.</p></div></footer>
+<script>
+const menu=document.querySelector('.menu'), links=document.querySelector('#links')
+function toggle(open){
+ links.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',open)
+}
+menu.onclick=()=>toggle(!links.classList.contains('open'))
+links.onclick=()=>toggle(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);menu.focus()}})
+const lesson=[
+ ['Twilight planner','Pick a target and note its predicted altitude and bearing.',['Body','Arcturus'],['Computed altitude','35° 12.0′'],['True bearing','094°']],
+ ['Sight worksheet','Compare the corrected observation with the predicted altitude.',['Observed altitude','35° 16.0′'],['Computed altitude','35° 12.0′'],['Difference','+4.0′']],
+ ['Line of position','The observed altitude is higher, so mark the intercept toward the body. Draw the line perpendicular to the bearing.',['Intercept','4 NM toward'],['Bearing','094°'],['Line direction','004° / 184°']]
+]
+function select(group,render){
+ const buttons=[...document.querySelectorAll(group+' button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+   buttons.forEach(v=>v.setAttribute('aria-pressed',v===b))
+   render(i)
+ })
+ buttons[0].click()
+}
+select('.tabs',i=>{
+ const [title,description,...rows]=lesson[i]
+ document.querySelector('.instrument').innerHTML='<small>Worked example / '+(i+1)+' of 3</small><h3>'+title+'</h3><p>'+description+'</p>'+rows.map(([key,value])=>'<div class="row">'+key+'<strong>'+value+'</strong></div>').join('')
+})
+const charts=[
+ [[[-62,-96,'Bellatrix'],[16,-126],[75,-83,'Betelgeuse'],[19,1],[0,10],[-19,19],[-65,113,'Rigel'],[64,94,'Saiph'],[19,1]]],
+ [[[-131,-65,'Alkaid'],[-80,-46],[-44,-9],[0,-6],[85,-21,'Dubhe'],[102,51],[18,54],[0,-6]]],
+ [[[-106,-49,'Caph'],[-64,36],[0,-11],[57,52],[105,-56,'Segin']]]
+]
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+let selected=0
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d)
+ let seed=11
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ const horizon=h-78
+ for(let n=0;n<w*1.5;n++){
+   ctx.fillStyle='rgba(195,232,255,'+random()*.8+')'
+   ctx.fillRect(random()*w,random()*horizon,random()*1.7,1.3)
+ }
+ for(let j=0;j<5;j++){
+   ctx.fillStyle=['#194257','#10364e','#102f43','#092339','#061b2c'][j]
+   ctx.beginPath();ctx.moveTo(0,h)
+   for(let x=0;x<=w+2;x+=2)ctx.lineTo(x,horizon-18+j*10+Math.sin(x/65+j)*8+Math.sin(x/27)*4+random()*3)
+   ctx.lineTo(w,h);ctx.fill()
+ }
+ const mobile=w<=800,scale=mobile?Math.min(w/430,.85):Math.min(w/1030,1.27,h/520)
+ ctx.translate(w*(mobile ? .5 : .73),mobile?h-243:h*.45);ctx.scale(scale,scale)
+ function line(x,y,X,Y){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+ ctx.strokeStyle='#8ce5fe55';ctx.lineWidth=.8
+ for(let r=50;r<=200;r+=50){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke()}
+ for(let a=0;a<360;a+=2){
+   ctx.rotate(Math.PI/90)
+   line(0,-200,0,a%30===0?0:a%10===0?-189:-196)
+ }
+ ctx.fillStyle='#ffe1a1';ctx.font='14px monospace';ctx.textAlign='center'
+ ;['N','E','S','W'].forEach((s,i)=>ctx.fillText(s,Math.sin(i*Math.PI/2)*213,-Math.cos(i*Math.PI/2)*213+5))
+ const stars=charts[selected][0]
+ ctx.strokeStyle='#99e9ff';ctx.lineWidth=1.6
+ ctx.beginPath();stars.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke()
+ if(selected===0)line(-19,19,-62,-96)
+ for(const [x,y,name] of stars){
+   ctx.fillStyle=name?'#ffd17a':'#fff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=14
+   ctx.beginPath();ctx.arc(x,y,name?5:3.5,0,7);ctx.fill();ctx.shadowBlur=0
+   if(name){ctx.font='15px system-ui';ctx.fillStyle='#f4f8fa';ctx.fillText(name,x,y+(y<0?-15:24))}
+ }
+}
+select('.readout',i=>{selected=i;draw()})
+new ResizeObserver(draw).observe(canvas)
+</script></body></html>
