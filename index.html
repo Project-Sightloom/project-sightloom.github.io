@@ -1,8 +1,16 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sightloom — Celestial navigation for Android</title>
-<meta name="description" content="Explore the night sky, practise a sextant sight and learn maritime navigation with Sightloom and Navyrix Bot.">
+<title>Sightloom | Celestial Navigation App for Android</title>
+<meta name="description" content="Learn celestial navigation with a worked sextant sight. Preview Sightloom’s star finder, twilight planner and nautical almanac before the Android launch.">
+<link rel="canonical" href="https://project-sightloom.github.io/">
+<meta property="og:title" content="Sightloom | Celestial Navigation App for Android">
+<meta property="og:description" content="Learn celestial navigation with a worked sextant sight. Preview Sightloom’s star finder, twilight planner and nautical almanac before the Android launch.">
+<meta property="og:url" content="https://project-sightloom.github.io/">
+<meta property="og:site_name" content="Sightloom">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sightloom","headline":"Sightloom | Celestial Navigation App for Android","url":"https://project-sightloom.github.io/","description":"Learn celestial navigation with a worked sextant sight. Preview Sightloom’s star finder, twilight planner and nautical almanac before the Android launch.","inLanguage":"en","publisher":{"@type":"Organization","name":"Sightloom","url":"https://project-sightloom.github.io/"}}</script>
 <link rel="icon" href="assets/sightloom.svg">
 <style>
 *{box-sizing:border-box}
@@ -74,6 +82,11 @@ section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wr
 #suggestions a{color:var(--cyan);overflow-wrap:anywhere}
 #suggestions output{font-size:14px;color:var(--mist)}
 #suggestions .split{gap:32px}
+ .star-pick{background:transparent;border:0;padding:0;position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
+.star-pick[aria-pressed=true]{border:1px solid var(--gold);background:#ffd17a15}
+.sky-pause{position:absolute;top:12px;right:4%;color:var(--mist);font-size:14px;padding:10px 12px}
+@media(max-width:800px){.sky-pause{top:auto;bottom:340px;right:1%}}
+@media(prefers-reduced-motion:reduce){.sky-pause{display:none}}
 </style></head>
 <body id="top">
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="#top"><img src="assets/sightloom.svg" alt="">SIGHTLOOM</a>
@@ -81,15 +94,16 @@ section:not(.hero){padding:54px 0}.bot{width:min(65%,300px)}footer .wrap{flex-wr
 <div class="links" id="links"><a href="#instruments">Instruments</a><a href="#navyrix">Navyrix Bot</a><a href="#tools">All features</a><a href="#suggestions">Suggestions</a><a href="https://project-sightloom.github.io/Sightloom-privacy/">Privacy &amp; contact ↗︎</a></div></nav></header>
 <main>
 <section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap">
-<div class="intro"><small class="label">Celestial navigation for Android</small>
+<div class="intro"><small class="label">Coming soon to Android</small>
 <h1>Find your way<br><em>by the stars.</em></h1>
-<p>Identify a star through your camera, plan a twilight sight and work out a position fix. Learn each step with Sightloom.</p>
-<div class="actions"><a class="cta" href="#instruments">Explore the app <span>↓</span></a><a href="#navyrix">Meet Navyrix ↗︎</a></div></div></div>
+<p>Learn celestial navigation with Sightloom. Identify a star through your camera, plan a twilight sight and work out a position fix.</p>
+<div class="actions"><a class="cta" href="#instruments">Try a sextant sight <span>↓</span></a><a href="#navyrix">Meet Navyrix ↗︎</a></div></div></div>
+<div id="star-picks" role="group" aria-label="Identify a star"></div><button class="sky-pause">Pause sky</button>
 <div class="readout" aria-label="Illustrated constellation"><button aria-pressed="true">Orion</button><button aria-pressed="false">Ursa Major</button><button aria-pressed="false">Cassiopeia</button></div>
 </section>
 <section id="instruments"><div class="wrap split"><div>
 <small class="label">Inside Sightloom</small><h2>From a sight<br>to a position.</h2>
-<p>Follow a worked example across three instruments. Select a step to see how an observation becomes a line on the chart.</p>
+<p>Follow a worked example across three instruments. Select a step to see how an observation becomes a line on the chart.</p><p><a style="color:var(--cyan);text-decoration:underline" href="sextant-sight-reduction.html">How to reduce a sextant sight, step by step</a></p>
 <div class="tabs" aria-label="Example steps"><button aria-pressed="true">Plan</button><button aria-pressed="false">Reduce</button><button aria-pressed="false">Plot</button></div></div>
 <div class="instrument" aria-live="polite"></div></div></section>
 <section id="navyrix"><div class="wrap split">
@@ -173,25 +187,63 @@ const charts=[
  [[[-106,-49,'Caph'],[-64,36],[0,-11],[57,52],[105,-56,'Segin']]]
 ]
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-let selected=0
+const names=[
+ ['Bellatrix','Meissa','Betelgeuse','Alnitak','Alnilam','Mintaka','Rigel','Saiph'],
+ ['Alkaid','Mizar','Alioth','Megrez','Dubhe','Merak','Phecda'],
+ ['Caph','Schedar','Navi','Ruchbah','Segin']
+]
+const picks=document.querySelector('#star-picks')
+const pause=document.querySelector('.sky-pause')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let selected=0, chosen=-1, elapsed=0, changed=-2000, paused=false, visible=false, frame, last
+function moving(){return !paused && !reduced.matches}
+
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
- canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d)
+ if(canvas.width!==Math.floor(w*d)||canvas.height!==Math.floor(h*d)){
+   canvas.width=w*d
+   canvas.height=h*d
+ }
+ ctx.setTransform(d,0,0,d,0,0)
+ ctx.clearRect(0,0,w,h)
+ const t=elapsed/1000
  let seed=11
  function random(){seed=seed*16807%2147483647;return seed/2147483647}
  const horizon=h-78
  for(let n=0;n<w*1.5;n++){
-   ctx.fillStyle='rgba(195,232,255,'+random()*.8+')'
+   ctx.fillStyle='rgba(195,232,255,'+random()*(.59+.27*Math.sin(n*3+t*(1+n%4*.24)))+')'
    ctx.fillRect(random()*w,random()*horizon,random()*1.7,1.3)
+ }
+ const streak=t%16-5
+ if(streak>0 && streak<1){
+   ctx.save()
+   ctx.globalAlpha=Math.sin(streak*Math.PI)
+   ctx.translate(w*(.88-streak*.35),h*(.07+streak*.23))
+   const tail=ctx.createLinearGradient(0,0,90,-38)
+   tail.addColorStop(0,'#ecfcff')
+   tail.addColorStop(1,'transparent')
+   ctx.strokeStyle=tail
+   line(0,0,90,-38)
+   ctx.restore()
  }
  for(let j=0;j<5;j++){
    ctx.fillStyle=['#194257','#10364e','#102f43','#092339','#061b2c'][j]
    ctx.beginPath();ctx.moveTo(0,h)
-   for(let x=0;x<=w+2;x+=2)ctx.lineTo(x,horizon-18+j*10+Math.sin(x/65+j)*8+Math.sin(x/27)*4+random()*3)
+   for(let x=0;x<=w+2;x+=2)ctx.lineTo(x,horizon-18+j*10+Math.sin(x/65+j+t*.38)*8+Math.sin(x/27-t*.55)*4+random()*3)
    ctx.lineTo(w,h);ctx.fill()
  }
  const mobile=w<=800,scale=mobile?Math.min(w/430,.85):Math.min(w/1030,1.27,h/520)
- ctx.translate(w*(mobile ? .5 : .73),mobile?h-243:h*.45);ctx.scale(scale,scale)
+ const cx=w*(mobile ? .5 : .73),cy=mobile?h-243:h*.45
+ ctx.translate(cx,cy)
+ ctx.scale(scale,scale)
+ ctx.save()
+ ctx.shadowColor='#ffbd58'
+ ctx.shadowBlur=8
+ ctx.strokeStyle='#ffcb8188'
+ ctx.beginPath()
+ ctx.arc(0,0,200,t*.15,t*.15+.52)
+ ctx.stroke()
+ ctx.restore()
  function line(x,y,X,Y){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
  ctx.strokeStyle='#8ce5fe55';ctx.lineWidth=.8
  for(let r=50;r<=200;r+=50){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke()}
@@ -201,16 +253,88 @@ function draw(){
  }
  ctx.fillStyle='#ffe1a1';ctx.font='14px monospace';ctx.textAlign='center'
  ;['N','E','S','W'].forEach((s,i)=>ctx.fillText(s,Math.sin(i*Math.PI/2)*213,-Math.cos(i*Math.PI/2)*213+5))
- const stars=charts[selected][0]
- ctx.strokeStyle='#99e9ff';ctx.lineWidth=1.6
- ctx.beginPath();stars.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke()
- if(selected===0)line(-19,19,-62,-96)
- for(const [x,y,name] of stars){
-   ctx.fillStyle=name?'#ffd17a':'#fff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=14
-   ctx.beginPath();ctx.arc(x,y,name?5:3.5,0,7);ctx.fill();ctx.shadowBlur=0
-   if(name){ctx.font='15px system-ui';ctx.fillStyle='#f4f8fa';ctx.fillText(name,x,y+(y<0?-15:24))}
+ const angle=.12*Math.sin(t*.09)
+ const stars=charts[selected][0].map(([x,y,label])=>[
+   x*Math.cos(angle)-y*Math.sin(angle),x*Math.sin(angle)+y*Math.cos(angle),label
+ ])
+ const progress=moving()?Math.min(1,(elapsed-changed)/1100):1
+ ctx.save()
+ ctx.globalAlpha=.35+.65*progress
+ ctx.strokeStyle='#99e9ff'
+ ctx.lineWidth=1.6
+ ctx.beginPath()
+ for(const [x,y] of stars)ctx.lineTo(x,y)
+ if(selected===0){
+   ctx.moveTo(...stars[5].slice(0,2))
+   ctx.lineTo(...stars[0].slice(0,2))
+ }
+ ctx.setLineDash([progress*950,1000])
+ ctx.stroke()
+ ctx.restore()
+ names[selected].forEach((name,i)=>{
+   const [x,y,bright]=stars[i]
+   const button=picks.children[i]
+   button.style.left=cx+x*scale+'px'
+   button.style.top=cy+y*scale+'px'
+   ctx.fillStyle=bright?'#ffd17a':'#fff'
+   ctx.shadowColor=ctx.fillStyle
+   ctx.shadowBlur=14+4*Math.sin(t*2+i)
+   ctx.beginPath()
+   ctx.arc(x,y,bright?5:3.5,0,7)
+   ctx.fill()
+   ctx.shadowBlur=0
+   if(chosen===i || (chosen===-1 && bright)){
+     ctx.font='15px system-ui'
+     ctx.fillStyle='#f4f8fa'
+     ctx.fillText(name,x,y+(y<0?-15:24))
+   }
+ })
+}
+function tick(now){
+ if(now-last>=32){
+   elapsed+=Math.min(75,now-last)
+   last=now
+   draw()
+ }
+ frame=requestAnimationFrame(tick)
+}
+function refresh(){
+ cancelAnimationFrame(frame)
+ draw()
+ if(visible && moving()){
+   last=performance.now()
+   frame=requestAnimationFrame(tick)
  }
 }
-select('.readout',i=>{selected=i;draw()})
+select('.readout',i=>{
+ selected=i
+ chosen=-1
+ changed=moving()?elapsed:-2000
+ picks.replaceChildren(...names[i].map((name,index)=>{
+   const button=document.createElement('button')
+   button.className='star-pick'
+   button.setAttribute('aria-label',name)
+   button.setAttribute('aria-pressed','false')
+   if(i===0 && index>=3 && index<=5)button.style.width='16px'
+   button.onclick=()=>{
+     chosen=chosen===index?-1:index
+     Array.from(picks.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===chosen))
+     draw()
+   }
+   return button
+ }))
+ draw()
+})
+pause.onclick=()=>{
+ paused=!paused
+ pause.textContent=paused?'Resume sky':'Pause sky'
+ changed=-2000
+ refresh()
+}
+reduced.onchange=()=>{changed=-2000;refresh()}
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ refresh()
+}).observe(canvas)
 new ResizeObserver(draw).observe(canvas)
 </script></body></html>
