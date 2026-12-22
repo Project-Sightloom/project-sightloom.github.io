@@ -131,3 +131,29 @@
 
 ### Remaining risk
 - If images still fail after deployment and hard refresh, inspect browser Network/Console for the actual request URL and status before making further changes.
+
+
+## Google Search Console HTML ownership verification — 22 Dec 2026
+
+### Checklist
+- [x] Inspect the uploaded Google verification file and preserve its exact token content.
+- [x] Confirm the verification file is at the root of the public website repository on `main`.
+- [x] Confirm the file is committed and retrievable through the GitHub contents API.
+- [x] Check the GitHub Pages build-and-deployment workflow for the exact verification commit.
+- [ ] Confirm the deployed public URL returns the token in a live browser and complete Google Search Console verification.
+
+### Changes
+- Added `googlef67eaeee709a1294.html` at repository root with exact content: `google-site-verification: googlef67eaeee709a1294.html`.
+- Commit: `d692db160368144fa8dd4ec13acf924053a14118`.
+
+### Tool choices and tests
+- GitHub repository contents API: verified the file exists on `main`, root path, exact content, 53 bytes.
+- GitHub Actions API: Pages build-and-deployment run `51020751662` for the exact commit completed with conclusion `success` at `2026-12-22T09:21:22Z`.
+- Live public URL/browser fetch and Google verification: UNVERIFIED from this environment; earlier browser access attempt was inaccessible. User reported 404 before the successful Pages run completed.
+
+### Risks / next steps
+- Deployment workflow success confirms the Pages build/deploy job completed, but does not independently prove the public edge URL is serving the new file.
+- Open `https://project-sightloom.github.io/googlef67eaeee709a1294.html` after deployment, then click VERIFY in Search Console.
+- Keep the verification file in the root permanently.
+- No website homepage, Android app code, app logic, data or assets changed for this task.
+- Cost: ₹0.
