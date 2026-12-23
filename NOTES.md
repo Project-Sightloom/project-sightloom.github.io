@@ -210,3 +210,34 @@
 - Search metadata helps crawlers understand pages but does not guarantee indexing, ranking or a specific timeline.
 - Complete the Google Search Console verification and sitemap submission in the signed-in Search Console account.
 - Check the Pages workflow and live URLs after the latest commit.
+
+
+## AdMob app-ads.txt diagnosis — 23 Dec 2026
+
+### Checklist
+- [x] Inspect repository root before changing files.
+- [x] Confirm a root-level `app-ads.txt` already exists on `main`.
+- [x] Verify its exact seller record against Google's documented AdMob format.
+- [x] Confirm `robots.txt` allows all crawlers.
+- [ ] Confirm the public GitHub Pages URL serves the file successfully from an external browser/network.
+- [ ] Confirm the Google Play Store listing for the AdMob app has this exact developer website URL: `https://project-sightloom.github.io/`.
+- [ ] After confirming the listing, allow up to 24 hours for AdMob to crawl, then recheck status.
+
+### Findings
+- Existing root file: `app-ads.txt` (59 bytes), content: `google.com, pub-9584007723732150, DIRECT, f08c47fec0942fa0`.
+- Existing record follows Google's documented single-line publisher format; it was not overwritten because the publisher ID must not be guessed or changed.
+- `robots.txt` contains `User-agent: *\nAllow: /\n`, so it does not block the AdMob crawler.
+- Screenshot reports 100% of queries as no app-ads.txt found. The likely remaining cause is that the developer website in the app's Google Play listing is missing or points to a different hostname, or the public Pages deployment is not serving the root file yet. AdMob discovers the file using the developer website in the store listing, not merely because the file exists in GitHub.
+- Screenshot's visible app identifier begins `com.navyrix...`; verify this is the intended app before assuming it is the Sightloom Android package.
+
+### Tool choices and tests
+- GitHub connector: fetched root directory, `app-ads.txt`, `robots.txt` and this notes file before editing.
+- Google AdMob official Help: confirmed store listing developer website is required, crawler checks `/app-ads.txt` at that hostname, and changes can take up to 24 hours to be detected.
+- External live URL check: UNVERIFIED; this environment could not resolve the public hostname. GitHub source presence is verified, but public Pages delivery is not.
+- No app source, ad unit IDs, publisher IDs, website content or Android configuration changed.
+- Cost: ₹0.
+
+### Required next step / blocker
+- In Play Console, open the correct app's Store presence / Store settings / Store listing contact details and set Developer website to `https://project-sightloom.github.io/`; save/publish the listing change. Verify the Developer Website link appears under App support on the public Play listing.
+- Then open `https://project-sightloom.github.io/app-ads.txt` in a browser. If the exact seller line is visible, wait up to 24 hours and use AdMob's app-ads.txt status refresh/check flow.
+- If the public URL does not show the line, investigate GitHub Pages deployment before changing the seller record.
