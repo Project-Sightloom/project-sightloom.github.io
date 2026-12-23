@@ -241,3 +241,19 @@
 - In Play Console, open the correct app's Store presence / Store settings / Store listing contact details and set Developer website to `https://project-sightloom.github.io/`; save/publish the listing change. Verify the Developer Website link appears under App support on the public Play listing.
 - Then open `https://project-sightloom.github.io/app-ads.txt` in a browser. If the exact seller line is visible, wait up to 24 hours and use AdMob's app-ads.txt status refresh/check flow.
 - If the public URL does not show the line, investigate GitHub Pages deployment before changing the seller record.
+
+
+## SIGHTLOOM AdMob follow-up — 23 Dec 2026
+
+- [x] User confirmed the SIGHTLOOM Android app is already added in AdMob.
+- [x] User confirmed the developer website was already configured in Play Console in the preceding troubleshooting discussion.
+- [x] Rechecked latest GitHub Pages workflow after the diagnosis note commit: run 51278054369, commit 1b6b59ee95e5974d5066a4e18880978071e53ad7, completed successfully at 2026-12-23T07:39:59Z.
+- [x] Reconfirmed root app-ads.txt seller record and robots.txt allow-all content from main.
+- [x] Consulted official Google AdMob documentation: crawler checks the hostname root at /app-ads.txt, requires reachable HTTP 200, and allows up to 24 hours after store-listing changes; AdMob provides a per-app “Check for updates” action.
+- [ ] Public endpoint HTTP response and redirects: UNVERIFIED because DNS resolution is unavailable in this execution environment.
+- [ ] AdMob crawler result after user triggers “Check for updates”: pending user-side AdMob access.
+- No website/app configuration changed in this follow-up. No publisher ID was modified.
+- Cost: ₹0.
+
+### Next diagnostic
+- Since app registration and developer website setup are already done, do not ask the user to repeat them. Check the exact public URL `https://project-sightloom.github.io/app-ads.txt` in the user's browser; confirm it shows the seller line. Then use the AdMob row's expanded details and “Check for updates” after at least 24 hours from the listing update. If still failing, inspect the URL/status and crawl error shown in those details rather than changing the seller record blindly.
